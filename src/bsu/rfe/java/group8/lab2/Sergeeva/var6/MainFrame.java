@@ -26,11 +26,13 @@ public class MainFrame extends JFrame {
     private JTextField textFieldY;
     private JTextField textFieldZ;
     private JTextField textFieldResult;
+    private JTextField textFieldSum;
 
     private ButtonGroup radioButtons = new ButtonGroup();
 
     private Box hboxFormulaType = Box.createHorizontalBox();
     private int formulaId = 1;                                               // хранит номер выбранной формулы
+    private static Double Sum = 0.0;
 
     public Double calculate1(Double x, Double y, Double z) {
         double numerator = Math.pow(Math.cos(Math.exp(y)) + Math.exp(y * y) + Math.sqrt(1.0 / x), 0.25);
@@ -86,11 +88,11 @@ public class MainFrame extends JFrame {
         hboxVariables.add(labelForX);
         hboxVariables.add(Box.createHorizontalStrut(10));
         hboxVariables.add(textFieldX);
-        hboxVariables.add(Box.createHorizontalStrut(70));
+        hboxVariables.add(Box.createHorizontalStrut(50));
         hboxVariables.add(labelForY);
         hboxVariables.add(Box.createHorizontalStrut(10));
         hboxVariables.add(textFieldY);
-        hboxVariables.add(Box.createHorizontalStrut(70));
+        hboxVariables.add(Box.createHorizontalStrut(50));
         hboxVariables.add(labelForZ);
         hboxVariables.add(Box.createHorizontalStrut(10));
         hboxVariables.add(textFieldZ);
@@ -128,6 +130,7 @@ public class MainFrame extends JFrame {
                 }
             }
         });
+
         JButton buttonReset = new JButton("Очистить поля");
         buttonReset.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent ev) {
@@ -137,6 +140,7 @@ public class MainFrame extends JFrame {
                 textFieldResult.setText("0");
             }
         });
+
         Box hboxButtons = Box.createHorizontalBox();
         hboxButtons.add(Box.createHorizontalGlue());
         hboxButtons.add(buttonCalc);
@@ -145,12 +149,44 @@ public class MainFrame extends JFrame {
         hboxButtons.add(Box.createHorizontalGlue());
         hboxButtons.setBorder(BorderFactory.createLineBorder(Color.GREEN));
 
+        JLabel labelForSum = new JLabel("Sum:");
+        textFieldSum = new JTextField("0", 10);
+        textFieldSum.setMaximumSize(textFieldSum.getPreferredSize());
+
+        JButton buttonMC = new JButton("MC");
+        buttonMC.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent ev) {
+                textFieldSum.setText("0");
+            }
+        });
+
+        JButton buttonSum = new JButton("M+");
+        buttonSum.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent ev) {
+                Sum += Double.parseDouble(textFieldResult.getText());
+                textFieldSum.setText(Sum.toString());
+            }
+        });
+
+        Box hboxSum = Box.createHorizontalBox();
+        hboxSum.add(Box.createHorizontalGlue());
+        hboxSum.add(labelForSum);
+        hboxSum.add(Box.createHorizontalStrut(10));
+        hboxSum.add(textFieldSum);
+        hboxSum.add(Box.createHorizontalStrut(50));
+        hboxSum.add(buttonMC);
+        hboxSum.add(Box.createHorizontalStrut(50));
+        hboxSum.add(buttonSum);
+        hboxSum.add(Box.createHorizontalGlue());
+        hboxSum.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
         Box contentBox = Box.createVerticalBox();
         contentBox.add(Box.createVerticalGlue());
         contentBox.add(hboxFormulaType);
         contentBox.add(hboxVariables);
         contentBox.add(hboxResult);
         contentBox.add(hboxButtons);
+        contentBox.add(hboxSum);
         contentBox.add(Box.createVerticalGlue());
         getContentPane().add(contentBox, BorderLayout.CENTER);
     }
